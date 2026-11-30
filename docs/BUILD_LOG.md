@@ -1,3 +1,13 @@
+## 2026-11-30 - Phase 1, step 2a: extraction pipeline (fake LLM)
+**Changed:** `core/llm.py` (provider interface), `core/fake_llm.py`, `extraction/backup.py` (prompt, JSON validation, one retry
+with the error, `ExtractionError`), `extraction/verify.py` (evidence quotes must appear in the document; invented quotes downgrade
+stated to inferred, conflicting to missing), synthetic sample RFP with traps, `tests/unit/test_extraction.py`.
+Schema: added `server_count` (needed to represent the 150 vs 145 conflict).
+**Decided:** a rejected reply is retried once with the validation error; logs carry counts and error types only.
+**Verified:** (paste your pytest and ruff results). Sandbox: ruff, mypy, 27 tests clean.
+**Not done:** real model call (step 2b); documents longer than the model's context; extraction in smaller passes if a
+small model needs it.
+
 ## 2026-11-30 - LLM provider decision
 **Decided:** Gemini API for development (no Anthropic key); native endpoint; synthetic data only on the unpaid tier (ADR 0003 amended).
 **Open items:** create the key and add it to `.env`; confirm the company network allows calls to Google's API; choose the model from the key's list.

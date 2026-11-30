@@ -28,6 +28,7 @@ class Workload(BaseModel):
 
 # Canonical unit per field. Extraction must convert (for example GB to TB) before filling the envelope.
 EXPECTED_UNITS: dict[str, str] = {
+    "server_count": "servers",
     "total_data_tb": "TB",
     "daily_change_rate_pct": "%",
     "annual_growth_pct": "%",
@@ -43,6 +44,7 @@ EXPECTED_UNITS: dict[str, str] = {
 
 class BackupRequirements(BaseModel):
     workloads: list[Workload] = Field(default_factory=list)
+    server_count: Extracted[int] = Field(default_factory=missing)
     total_data_tb: Extracted[float] = Field(default_factory=missing)
     daily_change_rate_pct: Extracted[float] = Field(default_factory=missing)
     annual_growth_pct: Extracted[float] = Field(default_factory=missing)

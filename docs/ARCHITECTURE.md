@@ -32,6 +32,7 @@ LLM steps: extract, recommend, documents. Code, rules, or a person: upload, pars
 ## Modules
 | Module | Responsibility | Phase |
 |---|---|---|
+|extraction | prompt, validate, verify quotes, per domain | 1 |
 | core | config, logging (built); database and LLM client | 0-1 |
 | schemas | Requirements envelope and domain models (ADR 0009) | 1 |
 | ingestion | PDF/Excel/DOCX to text and tables with source references | 1 |
