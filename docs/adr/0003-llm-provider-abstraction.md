@@ -17,3 +17,11 @@ structured data) is an allowed outcome.
 
 ## Consequences
 Switching is a configuration change. An extraction evaluation set must exist before the final choice.
+
+
+## Amendment 2026-11-30
+- Development provider: Gemini API, called through its native `generateContent` endpoint (the OpenAI-compatibility
+  layer has had reports of ignoring the response schema). Anthropic is not used.
+- The key is unpaid. Google uses unpaid-quota content to improve its products and humans may review it, so only
+  synthetic documents may be sent. Real or anonymized customer documents require a paid, approved setup first.
+- The model name is configuration, chosen from the models the key can list.

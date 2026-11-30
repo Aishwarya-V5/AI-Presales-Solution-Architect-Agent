@@ -1,3 +1,7 @@
+## 2026-11-30 - LLM provider decision
+**Decided:** Gemini API for development (no Anthropic key); native endpoint; synthetic data only on the unpaid tier (ADR 0003 amended).
+**Open items:** create the key and add it to `.env`; confirm the company network allows calls to Google's API; choose the model from the key's list.
+
 # Roadmap (revised 2026-11-30: product first)
 
 ## Phase 1 - Working end-to-end prototype (thin slice)
@@ -7,7 +11,7 @@ Synthetic documents and a synthetic product catalog.
 
 | Step | What | Status |
 |---|---|---|
-| 1 | Requirements schema (typed envelope, backup domain model, tests) | Next |
+| 1 | Requirements schema (typed envelope, backup domain model, tests) | **Verified:** `python -m pytest -q`: 18 passed (9 earlier, 9 schema). Empty `BackupRequirements` reports 18 missing fields, starting with workloads. `ruff format` and `ruff check` clean. mypy not run locally (blocked); sandbox run was clean. |
 | 2 | LLM interface and one extraction call on a plain-text RFP | Blocked on LLM provider decision |
 | 3 | Gap detection and clarification questions | - |
 | 4 | Document parsing (PDF, DOCX, XLSX with page and cell references) | - |
