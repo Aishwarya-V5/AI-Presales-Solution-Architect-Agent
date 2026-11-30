@@ -1,5 +1,5 @@
 # ADR 0007: Multi-user access, authentication, and data isolation
-- Status: accepted (isolation model, shared KB); proposed (auth provider, case sharing)
+- Status: - Status: accepted (isolation model, shared KB); proposed (auth provider, case sharing). Build scheduled for Phase 3 (see ADR 0008).
 - Date: 2026-11-26
 
 ## Context

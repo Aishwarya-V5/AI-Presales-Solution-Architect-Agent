@@ -16,3 +16,9 @@ sizing run and BOM.
 
 ## Consequences
 Reproducible, testable results. Cost: rules must be written and maintained per vendor and product version.
+
+## Amendment 2026-11-30
+- Numbers in sizing and BOM come from tested calculators, or are explicitly labeled estimates.
+- The LLM never invents SKUs, prices, or technical specifications. Missing approved data is flagged
+  "needs confirmation".
+- Domains are added as skills with their own calculators, not as one engine per product.
