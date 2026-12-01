@@ -25,6 +25,12 @@ class Settings(BaseSettings):
     postgres_host: str = "localhost"
     postgres_port: int = 5432
 
+    # LLM (ADR 0003). The Gemini key is optional so the app and tests start without it.
+    gemini_api_key: SecretStr | None = None
+    gemini_model: str = ""  # choose from `python scripts/check_gemini.py`; not guessed here
+    llm_timeout_seconds: float = 120.0
+    llm_max_output_tokens: int = 16384
+
     @property
     def database_url(self) -> str:
         # quote() keeps special characters in the password from breaking the URL.

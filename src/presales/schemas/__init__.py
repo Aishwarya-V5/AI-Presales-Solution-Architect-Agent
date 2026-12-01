@@ -1,4 +1,10 @@
-from presales.schemas.backup import BackupRequirements, Workload, WorkloadType
+from presales.schemas.backup import (
+    BackupRequirements,
+    Dataset,
+    DatasetType,
+    Workload,
+    WorkloadType,
+)
 from presales.schemas.requirements import (
     Evidence,
     Extracted,
@@ -9,6 +15,8 @@ from presales.schemas.requirements import (
 
 __all__ = [
     "BackupRequirements",
+    "Dataset",
+    "DatasetType",
     "Evidence",
     "Extracted",
     "NotStatedError",

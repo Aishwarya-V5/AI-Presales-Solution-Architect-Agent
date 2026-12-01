@@ -56,3 +56,24 @@ def verify_quotes(data: dict[str, Any], source_text: str) -> list[str]:
             env["note"] = NOTE
         flags.append(f"{path}: {bad_count} quote(s) not found in the document")
     return flags
+
+
+def prune_empty_entries(data: dict[str, Any]) -> int:
+    """Drop workload and dataset rows where nothing was found (count/servers and data both missing).
+
+    Models sometimes list every type in the schema as an empty row. Such rows carry no information.
+    """
+    removed = 0
+    for key, first in (("workloads", "count"), ("datasets", "servers")):
+        rows = data.get(key, [])
+        kept = [
+            row
+            for row in rows
+            if not (
+                row[first]["status"] == Status.MISSING.value
+                and row["data_tb"]["status"] == Status.MISSING.value
+            )
+        ]
+        removed += len(rows) - len(kept)
+        data[key] = kept
+    return removed

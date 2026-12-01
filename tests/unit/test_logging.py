@@ -68,3 +68,9 @@ def test_stdlib_logger_uses_same_format(capsys: pytest.CaptureFixture[str]) -> N
     data = _last_json(capsys)
     assert data["event"] == "third party message"
     assert data["level"] == "warning"
+
+
+def test_http_client_request_lines_are_quiet(capsys: pytest.CaptureFixture[str]) -> None:
+    configure_logging("INFO", json_output=True)
+    logging.getLogger("httpx").info("HTTP Request: POST https://example.test")
+    assert capsys.readouterr().out == ""

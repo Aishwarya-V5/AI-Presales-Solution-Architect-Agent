@@ -80,6 +80,9 @@ def configure_logging(level: str = "INFO", json_output: bool = False) -> None:
     root.handlers = [handler]
     root.setLevel(level.upper())
 
+    for noisy in ("httpx", "httpcore"):  # per-request INFO lines; our own gemini_call log is enough
+        logging.getLogger(noisy).setLevel(logging.WARNING)
+
 
 def get_logger(name: str) -> structlog.stdlib.BoundLogger:
     return structlog.stdlib.get_logger(name)

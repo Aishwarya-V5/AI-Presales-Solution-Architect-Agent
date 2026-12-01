@@ -9,6 +9,8 @@ from presales.core.llm import LLMError
 from presales.extraction.backup import ExtractionError, extract_backup_requirements
 from presales.schemas import (
     BackupRequirements,
+    Dataset,
+    DatasetType,
     Evidence,
     Extracted,
     NotStatedError,
@@ -160,3 +162,55 @@ def test_conflict_with_an_invented_quote_becomes_missing() -> None:
     )
     result = extract_backup_requirements(SAMPLE, FakeLLM([req.model_dump_json()]))
     assert result.requirements.server_count.status is Status.MISSING
+
+
+def test_file_servers_are_a_dataset_and_workloads_add_up() -> None:
+    workloads = [
+        Workload(
+            type=WorkloadType.VMWARE_VM,
+            count=stated_int(90, "servers", ev("90 virtual machines running on VMware vSphere")),
+        ),
+        Workload(
+            type=WorkloadType.PHYSICAL_WINDOWS,
+            count=stated_int(35, "servers", ev("35 physical Windows servers")),
+        ),
+        Workload(
+            type=WorkloadType.PHYSICAL_LINUX,
+            count=stated_int(25, "servers", ev("25 physical Linux servers")),
+        ),
+    ]
+    dataset = Dataset(
+        type=DatasetType.FILE_SHARE,
+        servers=stated_int(2, "servers", ev("The two file servers alone hold")),
+        data_tb=Extracted[float](
+            value=120.0,
+            unit="TB",
+            status=Status.STATED,
+            confidence=0.9,
+            evidence=[ev("hold 120,000 GB of unstructured data")],
+        ),
+    )
+    reply = BackupRequirements(workloads=workloads, datasets=[dataset]).model_dump_json()
+    result = extract_backup_requirements(SAMPLE, FakeLLM([reply]))
+    req = result.requirements
+    assert result.flagged == []
+    assert sum(w.count.stated_value() for w in req.workloads) == 150
+    assert req.datasets[0].data_tb.stated_value() == 120.0
+
+
+def test_empty_workload_rows_are_removed() -> None:
+    req = BackupRequirements(
+        workloads=[
+            Workload(
+                type=WorkloadType.VMWARE_VM,
+                count=stated_int(
+                    90, "servers", ev("90 virtual machines running on VMware vSphere")
+                ),
+            ),
+            Workload(type=WorkloadType.HYPERV_VM),  # nothing found: a placeholder row
+            Workload(type=WorkloadType.OTHER),
+        ]
+    )
+    result = extract_backup_requirements(SAMPLE, FakeLLM([req.model_dump_json()]))
+    assert result.pruned == 2
+    assert [w.type for w in result.requirements.workloads] == [WorkloadType.VMWARE_VM]

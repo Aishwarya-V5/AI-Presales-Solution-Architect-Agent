@@ -3,6 +3,8 @@ from pydantic import ValidationError
 
 from presales.schemas import (
     BackupRequirements,
+    Dataset,
+    DatasetType,
     Evidence,
     Extracted,
     NotStatedError,
@@ -83,3 +85,17 @@ def test_json_roundtrip_and_schema_for_the_llm() -> None:
     assert BackupRequirements.model_validate_json(req.model_dump_json()) == req
     schema = BackupRequirements.model_json_schema()
     assert "total_data_tb" in schema["properties"]
+
+
+def test_file_shares_are_datasets_not_workloads() -> None:
+    with pytest.raises(ValidationError):
+        Workload.model_validate({"type": "file_share"})
+    dataset = Dataset(
+        type=DatasetType.FILE_SHARE,
+        data_tb=Extracted[float](
+            value=120.0, unit="TB", status=Status.STATED, confidence=0.9, evidence=[EV]
+        ),
+    )
+    req = BackupRequirements(datasets=[dataset])
+    assert BackupRequirements.model_validate_json(req.model_dump_json()) == req
+    assert "workloads" in req.missing_fields()  # datasets do not count as machines

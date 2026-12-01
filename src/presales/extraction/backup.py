@@ -14,7 +14,7 @@ from pydantic import ValidationError
 
 from presales.core.llm import LLMClient
 from presales.core.logging import get_logger
-from presales.extraction.verify import verify_quotes
+from presales.extraction.verify import prune_empty_entries, verify_quotes
 from presales.schemas.backup import EXPECTED_UNITS, BackupRequirements
 
 log = get_logger(__name__)
@@ -37,7 +37,9 @@ evidence item for each place.
 5. status "missing": the document does not say. Set value to null, confidence to 0, no evidence.
 6. Convert units before writing values (1 TB = 1000 GB). Units:
 {_UNIT_LINES}
-7. List workloads by type, with counts where the document gives them.
+7. "workloads" are machines: VMware VM, Hyper-V VM, physical Windows, physical Linux. Their counts \
+add up to the server count. "datasets" are data held ON those machines (file shares, databases): \
+their servers are already counted in workloads, so never add them to workload counts.
 8. Reply with JSON only, matching the provided schema."""
 
 
@@ -50,6 +52,7 @@ class ExtractionResult:
     requirements: BackupRequirements
     attempts: int
     flagged: list[str]  # fields changed because their quotes were not in the document
+    pruned: int = 0  # empty workload/dataset rows removed
 
 
 def _strip_fences(text: str) -> str:
@@ -95,6 +98,7 @@ def extract_backup_requirements(
             continue
 
         data: dict[str, Any] = requirements.model_dump(mode="json")
+        pruned = prune_empty_entries(data)
         flagged = verify_quotes(data, text)
         verified = BackupRequirements.model_validate(data)  # re-check the rules after fixes
         log.info(
@@ -102,8 +106,11 @@ def extract_backup_requirements(
             attempts=attempt,
             document_chars=len(text),
             flagged=len(flagged),
+            pruned=pruned,
             missing=len(verified.missing_fields()),
         )
-        return ExtractionResult(requirements=verified, attempts=attempt, flagged=flagged)
+        return ExtractionResult(
+            requirements=verified, attempts=attempt, flagged=flagged, pruned=pruned
+        )
 
     raise ExtractionError(f"no valid requirements after {max_attempts} attempts")

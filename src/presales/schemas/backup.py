@@ -15,14 +15,28 @@ class WorkloadType(StrEnum):
     HYPERV_VM = "hyperv_vm"
     PHYSICAL_WINDOWS = "physical_windows"
     PHYSICAL_LINUX = "physical_linux"
-    DATABASE = "database"
+    OTHER = "other"
+
+
+class DatasetType(StrEnum):
     FILE_SHARE = "file_share"
+    DATABASE = "database"
     OTHER = "other"
 
 
 class Workload(BaseModel):
+    """A kind of machine to protect. Counts across workloads add up to the server count."""
+
     type: WorkloadType
     count: Extracted[int] = Field(default_factory=missing)
+    data_tb: Extracted[float] = Field(default_factory=missing)
+
+
+class Dataset(BaseModel):
+    """Data held ON the workloads. Its servers are already counted in `workloads`."""
+
+    type: DatasetType
+    servers: Extracted[int] = Field(default_factory=missing)  # how many servers hold it
     data_tb: Extracted[float] = Field(default_factory=missing)
 
 
@@ -44,6 +58,7 @@ EXPECTED_UNITS: dict[str, str] = {
 
 class BackupRequirements(BaseModel):
     workloads: list[Workload] = Field(default_factory=list)
+    datasets: list[Dataset] = Field(default_factory=list)
     server_count: Extracted[int] = Field(default_factory=missing)
     total_data_tb: Extracted[float] = Field(default_factory=missing)
     daily_change_rate_pct: Extracted[float] = Field(default_factory=missing)
