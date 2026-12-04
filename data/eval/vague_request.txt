@@ -1,0 +1,8 @@
+Subject: Backup requirement
+
+Hello,
+
+We would like to improve our backup arrangements and are looking for a suitable solution from you. We have a number of servers and quite a lot of data. Please advise what you recommend and share a proposal.
+
+Regards,
+A customer (synthetic sample document, not a real customer)

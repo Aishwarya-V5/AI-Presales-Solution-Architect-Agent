@@ -1,0 +1,16 @@
+TENDER NOTICE T-2026-077: DATA PROTECTION PLATFORM
+Issued by: Globex Manufacturing Pvt Ltd (synthetic sample document, not a real customer)
+
+Scope of supply
+Globex runs its production workloads at a single plant in Pune. The estate comprises 60 Hyper-V virtual machines and 12 physical Windows servers. There are no other sites and no disaster recovery site is required for this phase.
+
+Data
+Production data totals 1.2 PB. Of this, 300,000 GB sits in two SQL Server databases hosted on physical servers. The data change rate is 4% per day and the data set is expected to grow by 20% annually.
+
+Protection objectives
+- Restore points are taken every 4 hours (RPO of 4 hours).
+- A full restore of critical systems must complete within 8 hours.
+- Daily backups are kept for 14 days, weekly backups for 8 weeks, and yearly backups for 7 years.
+- Backups must be stored on object storage with object lock enabled.
+- Backup data must be encrypted. Immutable copies are mandatory.
+- The vendor shall quote perpetual licenses.

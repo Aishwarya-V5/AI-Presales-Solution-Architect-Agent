@@ -1,0 +1,19 @@
+{
+  "fields": {
+    "server_count": {"status": "conflicting"},
+    "total_data_tb": {"status": "stated", "value": 450},
+    "annual_growth_pct": {"status": "stated", "value": 15},
+    "retention_daily_days": {"status": "stated", "value": 30},
+    "retention_monthly_months": {"status": "stated", "value": 12},
+    "rto_hours": {"status": "stated", "value": 4},
+    "immutability_required": {"status": "stated", "value": true},
+    "encryption_required": {"status": "stated", "value": true},
+    "dr_required": {"status": "stated", "value": true},
+    "site_count": {"status": ["stated", "inferred"], "value": 2},
+    "wan_bandwidth_mbps": {"status": "stated", "value": 200},
+    "existing_backup_product": {"status": "stated", "value": "tape"},
+    "licensing_preference": {"status": "stated", "value": "subscription"}
+  },
+  "workloads": {"vmware_vm": 90, "physical_windows": 35, "physical_linux": 25},
+  "datasets": {"file_share": 120}
+}

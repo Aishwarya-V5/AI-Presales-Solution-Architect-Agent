@@ -1,0 +1,21 @@
+{
+  "fields": {
+    "server_count": {"status": ["inferred", "missing"], "value": 72},
+    "total_data_tb": {"status": "stated", "value": 1200},
+    "daily_change_rate_pct": {"status": "stated", "value": 4},
+    "annual_growth_pct": {"status": "stated", "value": 20},
+    "retention_daily_days": {"status": "stated", "value": 14},
+    "retention_weekly_weeks": {"status": "stated", "value": 8},
+    "retention_yearly_years": {"status": "stated", "value": 7},
+    "rpo_hours": {"status": "stated", "value": 4},
+    "rto_hours": {"status": ["stated", "inferred"], "value": 8},
+    "immutability_required": {"status": "stated", "value": true},
+    "encryption_required": {"status": "stated", "value": true},
+    "dr_required": {"status": "stated", "value": false},
+    "site_count": {"status": ["stated", "inferred"], "value": 1},
+    "target_storage": {"status": "stated", "value": "object_storage"},
+    "licensing_preference": {"status": "stated", "value": "perpetual"}
+  },
+  "workloads": {"hyperv_vm": 60, "physical_windows": 12},
+  "datasets": {"database": 300}
+}

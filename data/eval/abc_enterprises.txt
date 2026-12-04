@@ -1,0 +1,27 @@
+REQUEST FOR PROPOSAL - ENTERPRISE BACKUP AND DISASTER RECOVERY
+Customer: ABC Enterprises (synthetic sample document, not a real customer)
+Document: RFP-ABC-2026-014
+
+1. BACKGROUND
+ABC Enterprises operates a primary data centre in Bengaluru and a disaster recovery site in Chennai. The two sites are connected by a 200 Mbps WAN link.
+
+2. CURRENT ENVIRONMENT
+The environment consists of approximately 150 servers:
+- 90 virtual machines running on VMware vSphere
+- 35 physical Windows servers
+- 25 physical Linux servers
+Total protected data is 450 TB. The two file servers alone hold 120,000 GB of unstructured data. Data grows by about 15% per year. The existing backup solution is a legacy tape-based product that will be retired.
+
+3. REQUIREMENTS
+3.1 Centralized backup management for all workloads.
+3.2 Daily incremental backups with a weekly full backup. Backups must be retained for 30 days. Monthly copies must be kept for 12 months for compliance.
+3.3 Backup copies must be protected against ransomware, including immutable copies.
+3.4 Backup data must be encrypted in transit and at rest.
+3.5 Recovery time objective (RTO) for critical systems is 4 hours.
+3.6 The solution must support disaster recovery to the Chennai site.
+3.7 Subscription licensing is preferred.
+
+4. BILL OF QUANTITIES SUMMARY
+Item | Quantity
+Servers to be protected | 145
+Backup repository capacity | to be proposed by bidder

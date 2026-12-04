@@ -19,6 +19,7 @@ from presales.core.llm import LLMError
 from presales.core.llm_factory import build_llm_client
 from presales.core.logging import configure_logging
 from presales.extraction.backup import ExtractionError, extract_backup_requirements
+from presales.gaps.engine import generate_questions, to_markdown
 
 SYNTHETIC_DIR = Path("data/samples/synthetic").resolve()
 DEFAULT_FILE = SYNTHETIC_DIR / "rfp_abc_enterprises.txt"
@@ -28,6 +29,8 @@ def main() -> int:
     parser = argparse.ArgumentParser()
     parser.add_argument("file", nargs="?", type=Path, default=DEFAULT_FILE)
     parser.add_argument("--allow-non-synthetic", action="store_true")
+    parser.add_argument("--evidence", action="store_true", help="print each quote and location")
+    parser.add_argument("--markdown", type=Path, help="also write the questions to this .md file")
     args = parser.parse_args()
 
     path = args.file.resolve()
@@ -60,6 +63,18 @@ def main() -> int:
     for flag in result.flagged:
         print(f"FLAG {flag}")
     print(f"\nStill missing ({len(req.missing_fields())}): {', '.join(req.missing_fields())}")
+    questions = generate_questions(req)
+    if args.evidence:
+        print("\nEvidence:")
+        for name, f in req.extracted_fields().items():
+            for e in f.evidence:
+                print(f'  {name} [{f.status.value}] {e.location}: "{e.quote}"')
+    print(f"\nClarification questions ({len(questions)}):")
+    for i, q in enumerate(questions, 1):
+        print(f"{i:2}. [{q.priority.value}] {q.text}")
+    if args.markdown:
+        args.markdown.write_text(to_markdown(questions, customer=path.stem), encoding="utf-8")
+        print(f"\nWrote {args.markdown}")
     return 0
 
 

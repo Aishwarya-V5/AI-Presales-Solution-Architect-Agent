@@ -1,0 +1,14 @@
+{
+  "fields": {
+    "server_count": {"status": ["inferred", "missing"], "value": 44},
+    "total_data_tb": {"status": "stated", "value": 60},
+    "retention_daily_days": {"status": "stated", "value": 90},
+    "rto_hours": {"status": ["stated", "inferred"], "value": 1},
+    "encryption_required": {"status": "stated", "value": true},
+    "dr_required": {"status": ["stated", "inferred"], "value": false},
+    "site_count": {"status": ["stated", "inferred"], "value": 1},
+    "existing_backup_product": {"status": "stated", "value": "Windows Server Backup"}
+  },
+  "workloads": {"hyperv_vm": 40, "physical_windows": 4},
+  "datasets": {}
+}

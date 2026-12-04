@@ -1,0 +1,24 @@
+INVITATION TO BID NB-2026-31: BACKUP AND RECOVERY REFRESH
+Customer: Northwind Traders Ltd (synthetic sample document, not a real customer)
+
+1. Overview
+Northwind operates two data centres: Mumbai (primary) and Hyderabad (secondary), linked by a 1 Gbps dedicated circuit. Critical systems must be recoverable at Hyderabad.
+
+2. Estate
+- 220 VMware virtual machines
+- 18 physical Linux servers running Oracle databases
+- 6 physical Windows servers
+The Oracle databases hold 85 TB. Total data under protection is 310 TB. Data changes by about 3% per day and grows by roughly 12% a year. The current backup product is Veritas NetBackup.
+
+3. Requirements
+3.1 Primary backup storage must be disk-based.
+3.2 Daily backups are retained for 35 days, month-end backups for 24 months, and year-end backups for 10 years.
+3.3 Critical databases require an RPO of 15 minutes. Tier-1 systems must be recovered within 4 hours.
+3.4 Immutable (ransomware-proof) copies are mandatory for the Mumbai site.
+
+Annexure 1 - Capacity summary
+Category | Capacity (TB)
+Virtual machines | 205
+Oracle databases | 85
+Windows servers | 30
+Total | 320

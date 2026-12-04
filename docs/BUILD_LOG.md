@@ -1,3 +1,13 @@
+## 2026-12-04 - Held-out evaluation
+**Result:** tuned cases 99% (243/246); held-out contoso_rfq 100% (60/60), northwind_traders 95% (63/66); all six 98.4%.
+0 inventions and 0 wrong values on 372 scored items. Distractor numbers and unit conversions handled correctly.
+**Weakness:** a figure that differs between narrative and an annex table is often reported as stated (abc server_count 1/3, northwind
+total_data_tb 3/3). Occasional bare numbers in nested fields (`datasets.0.servers`), recovered by retry.
+**Backlog:** focused "conflict scan" call merged in code; prompt clarification for nested objects. No more tuning on these cases.
+**Caveat:** two held-out documents, three runs each, all written by the same author.
+
+**Decided:** persistence uses SQLAlchemy 2.0 (sync) and Alembic, added at the persistence step (ADR 0010). Not installed yet.
+
 ## 2026-12-01 - Extraction cleanup after live runs
 **Changed:** empty workload/dataset rows are removed in code (`prune_empty_entries`) and the prompt says to list only mentioned types;
 the Gemini client remembers a schema rejection; `httpx` request lines are quiet.

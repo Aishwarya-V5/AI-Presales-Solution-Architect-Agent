@@ -24,6 +24,20 @@ class DatasetType(StrEnum):
     OTHER = "other"
 
 
+class StorageTarget(StrEnum):
+    DISK = "disk"
+    OBJECT_STORAGE = "object_storage"
+    TAPE = "tape"
+    CLOUD = "cloud"
+    HYBRID = "hybrid"
+
+
+class LicensingModel(StrEnum):
+    SUBSCRIPTION = "subscription"
+    PERPETUAL = "perpetual"
+    NO_PREFERENCE = "no_preference"
+
+
 class Workload(BaseModel):
     """A kind of machine to protect. Counts across workloads add up to the server count."""
 
@@ -74,9 +88,9 @@ class BackupRequirements(BaseModel):
     dr_required: Extracted[bool] = Field(default_factory=missing)
     site_count: Extracted[int] = Field(default_factory=missing)
     wan_bandwidth_mbps: Extracted[float] = Field(default_factory=missing)
-    target_storage: Extracted[str] = Field(default_factory=missing)  # disk, object, tape, cloud
+    target_storage: Extracted[StorageTarget] = Field(default_factory=missing)
     existing_backup_product: Extracted[str] = Field(default_factory=missing)
-    licensing_preference: Extracted[str] = Field(default_factory=missing)
+    licensing_preference: Extracted[LicensingModel] = Field(default_factory=missing)
 
     @model_validator(mode="after")
     def _check_units(self) -> BackupRequirements:

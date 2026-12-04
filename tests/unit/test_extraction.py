@@ -214,3 +214,32 @@ def test_empty_workload_rows_are_removed() -> None:
     result = extract_backup_requirements(SAMPLE, FakeLLM([req.model_dump_json()]))
     assert result.pruned == 2
     assert [w.type for w in result.requirements.workloads] == [WorkloadType.VMWARE_VM]
+
+
+def test_a_deferred_answer_is_rejected_for_a_category_field() -> None:
+    bad = BackupRequirements().model_dump(mode="json")
+    bad["target_storage"] = {
+        "value": "to be proposed by bidder",
+        "status": "stated",
+        "confidence": 1.0,
+        "evidence": [
+            {
+                "document": "d",
+                "location": "section 4",
+                "quote": "Backup repository capacity | to be proposed by bidder",
+            }
+        ],
+    }
+    good = BackupRequirements(
+        total_data_tb=Extracted[float](
+            value=450.0,
+            unit="TB",
+            status=Status.STATED,
+            confidence=0.9,
+            evidence=[ev("Total protected data is 450 TB")],
+        )
+    )
+    llm = FakeLLM([json.dumps(bad), good.model_dump_json()])
+    result = extract_backup_requirements(SAMPLE, llm)
+    assert result.attempts == 2  # the free-text value was rejected, then the model corrected it
+    assert result.requirements.target_storage.status is Status.MISSING

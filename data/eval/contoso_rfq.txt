@@ -1,0 +1,8 @@
+CONTOSO HEALTHCARE SERVICES - REQUEST FOR QUOTATION RFQ/IT/0412
+(synthetic sample document, not a real customer)
+
+Commercial terms
+Bid validity: 120 days from the closing date. Payment terms: net 45 days from invoice. Warranty: 36 months on all hardware. Delivery: within 12 weeks of the purchase order.
+
+Technical requirement
+Contoso needs to replace the backup of its hospital information system. The environment is 40 Hyper-V virtual machines and 4 physical Windows servers at one hospital campus. About 60 TB of data must be protected. The patient records database is the most critical workload and must be recoverable within 1 hour. Backups should be kept for 90 days. Contoso has no secondary site and does not want one. All backup copies must be encrypted. The incumbent product is Windows Server Backup, which the hospital wants to retire.

@@ -1,0 +1,21 @@
+{
+  "fields": {
+    "server_count": {"status": ["inferred", "missing"], "value": 244},
+    "total_data_tb": {"status": "conflicting"},
+    "daily_change_rate_pct": {"status": "stated", "value": 3},
+    "annual_growth_pct": {"status": "stated", "value": 12},
+    "retention_daily_days": {"status": "stated", "value": 35},
+    "retention_monthly_months": {"status": "stated", "value": 24},
+    "retention_yearly_years": {"status": "stated", "value": 10},
+    "rpo_hours": {"status": "stated", "value": 0.25},
+    "rto_hours": {"status": "stated", "value": 4},
+    "immutability_required": {"status": "stated", "value": true},
+    "dr_required": {"status": ["stated", "inferred"], "value": true},
+    "site_count": {"status": ["stated", "inferred"], "value": 2},
+    "wan_bandwidth_mbps": {"status": "stated", "value": 1000},
+    "target_storage": {"status": "stated", "value": "disk"},
+    "existing_backup_product": {"status": "stated", "value": "NetBackup"}
+  },
+  "workloads": {"vmware_vm": 220, "physical_linux": 18, "physical_windows": 6},
+  "datasets": {"database": 85}
+}

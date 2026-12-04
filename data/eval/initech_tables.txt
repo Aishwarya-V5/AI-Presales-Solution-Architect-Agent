@@ -1,0 +1,21 @@
+RFP REF: IT-BKP-009 - BACKUP SOLUTION FOR HEAD OFFICE AND BRANCHES
+Customer: Initech Services (synthetic sample document, not a real customer)
+
+Annexure A - Environment (all figures as of 1 April)
+Location | Servers | Platform | Data (TB)
+Head Office | 40 | VMware ESXi VMs | 80
+Head Office | 8 | Physical Linux | 20
+Branch 1 | 5 | Physical Windows | 6
+Branch 2 | 5 | Physical Windows | 4
+Total | 58 | | 110
+
+Annexure B - Service levels
+Item | Requirement
+Backup frequency | Daily
+Retention | 45 days
+RTO | 2 hours for Head Office, 8 hours for branches
+Immutable backups | Not required
+Encryption | Required
+Offsite copy | Required to a cloud repository
+
+Notes: The bidder shall size the WAN requirements. Bandwidth between the head office and the branches is currently 50 Mbps.

@@ -1,0 +1,17 @@
+{
+  "fields": {
+    "server_count": {"status": "stated", "value": 58},
+    "total_data_tb": {"status": "stated", "value": 110},
+    "retention_daily_days": {"status": "stated", "value": 45},
+    "rpo_hours": {"status": ["missing", "inferred"], "value": 24},
+    "rto_hours": {"status": ["conflicting", "inferred"]},
+    "immutability_required": {"status": "stated", "value": false},
+    "encryption_required": {"status": "stated", "value": true},
+    "dr_required": {"status": ["missing", "inferred"], "value": true},
+    "site_count": {"status": ["stated", "inferred"], "value": 3},
+    "wan_bandwidth_mbps": {"status": "stated", "value": 50},
+    "target_storage": {"status": ["missing", "inferred"], "value": "cloud"}
+  },
+  "workloads": {"vmware_vm": 40, "physical_linux": 8, "physical_windows": 10},
+  "datasets": {}
+}
